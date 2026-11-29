@@ -1,11 +1,8 @@
 import type { MetadataRoute } from 'next';
-import { siteUrl } from '@/lib/seo';
+import { publicPages, siteUrl } from '@/lib/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [
-    '/', '/about', '/attend', '/sponsor', '/speak', '/speak/guide', '/contact',
-    '/privacy', '/terms', '/cookies', '/accessibility', '/code-of-conduct',
-  ];
-
-  return paths.map(path => ({ url: new URL(path, siteUrl).href }));
+  return Object.entries(publicPages)
+    .filter(([, page]) => !page.draft)
+    .map(([path, page]) => ({ url: new URL(path, siteUrl).href, lastModified: page.lastModified }));
 }

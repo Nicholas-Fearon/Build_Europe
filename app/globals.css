@@ -585,3 +585,6 @@ body{background:var(--ink);color:var(--paper)}.site-header{border-color:#232630;
     padding: 20px;
   }
 }
+/* Homepage hero follow-on paragraph and footer brand statement. */
+.hero .hero-intro-more{margin-top:0}
+.footer-brand>.footer-signature{margin-top:24px;font-size:clamp(22px,2.2vw,30px);font-weight:700;letter-spacing:-.04em;line-height:1.15;background:var(--brand-gradient);background-clip:text;-webkit-background-clip:text;color:transparent;width:fit-content}

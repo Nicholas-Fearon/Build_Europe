@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
-import { siteDescription, siteUrl } from '@/lib/seo';
+import { jsonLdScript, siteDescription, siteUrl } from '@/lib/seo';
 import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'BUILD Europe 2027 | Engineering Conference in Amsterdam',
+  title: 'BUILD Europe 2027 | Engineering & Tech Conference Amsterdam',
   description: siteDescription,
 };
 
@@ -30,9 +30,9 @@ const organisation = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" data-scroll-behavior="smooth">
+  return <html lang="en-GB" data-scroll-behavior="smooth">
     <body>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation).replace(/</g, '\\u003c') }}/>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(organisation)}/>
       <a href="#main" className="skip-link">Skip to content</a>
       <SiteHeader/>
       <main id="main">{children}</main>

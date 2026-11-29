@@ -1,11 +1,15 @@
-import { publicPageMetadata, siteDescription } from '@/lib/seo';
+import { eventJsonLd, jsonLdScript, publicPageMetadata, siteDescription } from '@/lib/seo';
 import { programme, workshopLevels } from '@/lib/programme.mjs';
 import ProgrammePillars from '@/components/ProgrammePillars';
 
 export const metadata = publicPageMetadata(
   '/',
-  'BUILD Europe 2027 | Engineering Conference in Amsterdam',
+  'BUILD Europe 2027 | Engineering & Tech Conference Amsterdam',
   siteDescription,
+  {
+    title: 'BUILD Europe 2027 - Where Europe’s Engineers Build the Future',
+    description: 'Two days of real engineering, hands-on technical learning and meaningful connections. An inclusive European technology conference championing women in tech.',
+  },
 );
 
 const experiences = [
@@ -16,12 +20,14 @@ const experiences = [
 ];
 export default function Home() {
   return <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(eventJsonLd())}/>
       <section className="hero">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="live-dot"/> ENGINEERING. COMMUNITY. POSSIBILITY.</p>
-          <h1>The future<br/>is ours<br/>to <span className="build-word">build.</span></h1>
-          <p className="hero-intro">A new European conference bringing together engineers, developers and technical practitioners for real engineering stories, hands-on learning and meaningful connections.</p>
-          <p className="hero-summary">Built for everyone passionate about technology, with a commitment to championing women and creating a more inclusive engineering community.</p>
+          <p className="eyebrow"><span className="live-dot"/> AMSTERDAM · 2027 · ENGINEERING &amp; TECHNOLOGY CONFERENCE</p>
+          <h1>Where Europe’s engineers <span className="build-word">build the future.</span></h1>
+          <p className="hero-intro">BUILD Europe is a two-day software engineering and technology conference bringing together developers, AI engineers, architects and technical leaders to explore the technologies transforming our world.</p>
+          <p className="hero-intro hero-intro-more">From AI and software development to cloud, data, cybersecurity and engineering leadership. Real engineering stories, hands-on technical workshops and meaningful connections.</p>
+          <p className="hero-summary">Built for everyone. Championing women in tech. Building a more inclusive future for engineering.</p>
           <a className="button dark" href="/attend">Register your interest <span>↗</span></a>
           <p className="hero-note">Be the first to hear about tickets, speakers, BUILD Labs and launch announcements.</p>
         </div>

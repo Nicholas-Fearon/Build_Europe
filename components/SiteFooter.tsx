@@ -9,6 +9,7 @@ export default function SiteFooter() {
     <div className="footer-main">
       <div className="footer-brand">
         <a className="wordmark" href="/" aria-label="Build Europe home"><BrandLogo id="footer-brand"/></a>
+        <p className="footer-signature">The future is ours to build.</p>
         <p>Real engineering. Fresh perspectives. A future with more of us in it.</p>
         <p className="footer-description">BUILD Europe is operated by Pioneers of Tomorrow Ltd. Registered in England and Wales. Company no. 16661745.</p>
       </div>
