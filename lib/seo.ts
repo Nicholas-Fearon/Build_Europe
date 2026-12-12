@@ -21,9 +21,9 @@ export const publicPages: Record<string, PublicPage> = {
   '/speak': { lastModified: '2026-11-23' },
   '/speak/guide': { lastModified: '2026-11-23' },
   '/contact': { lastModified: '2026-11-23' },
-  '/privacy': { lastModified: '2026-11-23', draft: true },
-  '/terms': { lastModified: '2026-11-23', draft: true },
-  '/cookies': { lastModified: '2026-11-23', draft: true },
+  '/privacy': { lastModified: '2026-12-12', draft: true },
+  '/terms': { lastModified: '2026-12-12', draft: true },
+  '/cookies': { lastModified: '2026-12-12', draft: true },
   '/accessibility': { lastModified: '2026-11-23', draft: true },
   '/code-of-conduct': { lastModified: '2026-11-23', draft: true },
 };

@@ -40,8 +40,22 @@ Useful commands:
 - `npm run check:production`: verify HTTPS configuration, the database RPC, and the provisioned admin using deployment settings.
 - `npm run build` then `npm start`: production server. The host controls the port; `next start` supports standard Node hosting.
 
+## Tickets
+
+Paid ticketing uses Stripe Checkout, admin-managed tiers in Supabase (`supabase/tickets.sql`), one emailed QR ticket per attendee (Resend), and a camera check-in page at `/admin/check-in`. Ticket sales are **hidden from customers** until `TICKET_SALES_ENABLED=true`; signed-in organisers can preview `/tickets` with Stripe test keys meanwhile. Manage tiers, resend/void tickets and handle privacy export/erasure requests at `/admin/tickets`. Setup and go-live steps are in [docs/PRODUCTION.md](docs/PRODUCTION.md#6-ticket-sales).
+
+For local testing, forward Stripe webhooks with the Stripe CLI:
+
+```sh
+stripe listen --forward-to 127.0.0.1:3000/api/stripe/webhook
+```
+
+## Privacy, cookies and security
+
+Google Analytics 4 loads only after a visitor accepts analytics cookies (Consent Mode v2, ad signals denied, no personal data sent, never on `/admin` or `/t/*`). The choice can be changed from “Cookie settings” in the footer. A nonce-based Content Security Policy is set in `proxy.ts`; other security headers are in `next.config.ts`. A daily cron (`vercel.json`) deletes abandoned checkouts and anonymises ticket holders’ personal data after the retention period.
+
 ## Scope
 
-The site does not sell tickets, confirm attendance, send email campaigns, or create attendee accounts. Policies contain generic draft wording and marked organiser/retention/accessibility details that need completion before public launch. No tracking integrations or public cookie preference banner have been introduced. Authentication cookies are necessary for organiser sign-in.
+The site does not create attendee accounts or send email campaigns. Policies contain draft wording and marked organiser/retention/accessibility details that need completion and legal review before public launch.
 
 Official implementation references: [Supabase server-side auth](https://supabase.com/docs/guides/auth/server-side/creating-a-client), [Supabase admin user provisioning](https://supabase.com/docs/reference/javascript/auth-admin-createuser), and [Next.js Proxy](https://nextjs.org/docs/app/api-reference/file-conventions/proxy).

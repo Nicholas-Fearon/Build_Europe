@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { connection } from 'next/server';
+import CookieConsent from '@/components/CookieConsent';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { jsonLdScript, siteDescription, siteUrl } from '@/lib/seo';
@@ -29,7 +31,9 @@ const organisation = {
   ],
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  // Pages render per request so each response gets a fresh CSP nonce (see proxy.ts).
+  await connection();
   return <html lang="en-GB" data-scroll-behavior="smooth">
     <body>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(organisation)}/>
@@ -37,6 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <SiteHeader/>
       <main id="main">{children}</main>
       <SiteFooter/>
+      <CookieConsent/>
     </body>
   </html>;
 }
