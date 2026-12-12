@@ -1,5 +1,6 @@
 import InterestForm, { type Interest } from './InterestForm';
 import Star from './Star';
+import { ticketSalesEnabled } from '@/lib/runtime-config.mjs';
 const copy = {
   attend: { label: 'ATTEND / FIND YOUR PEOPLE', title: <>Be in the room<span>.</span></>, intro: ['Join Europe’s engineers, developers and technical practitioners for two days of practical learning, real engineering stories and meaningful connections.', 'Register your interest to be first to hear about tickets, speakers, BUILD Labs and programme announcements.'], note: 'This is an expression of interest. No ticket is booked and no payment is taken.' },
   sponsor: { label: 'SPONSOR / BACK THE VISION', title: <>Help make it<br/>possible<span>.</span></>, intro: ['Put your organisation at the heart of Europe’s engineering community.', 'Connect with developers, technical decision-makers and emerging talent. Showcase your technology, build meaningful partnerships and help shape the future of engineering.'], note: 'We’re welcoming sponsorship, community partnerships and in-kind support. Packages and opportunities will be confirmed as the event takes shape.' },
@@ -18,6 +19,7 @@ export default function EnquiryPage({type}:{type:Interest}) {
           <div><span>PLANNED FOR</span><strong>October 2027</strong><small>Exact dates to be announced</small></div>
           <div><span>PROPOSED LOCATION</span><strong>Amsterdam, Netherlands</strong><small>Venue to be announced</small></div>
         </div>
+        {type === 'attend' && ticketSalesEnabled() && <a className="button dark ticket-cta" href="/tickets">Tickets are on sale — book now <span>↗</span></a>}
         <Star className="register-star"/>
       </div>
       <InterestForm key={type} type={type}/>

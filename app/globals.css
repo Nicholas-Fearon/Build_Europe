@@ -588,3 +588,51 @@ body{background:var(--ink);color:var(--paper)}.site-header{border-color:#232630;
 /* Homepage hero follow-on paragraph and footer brand statement. */
 .hero .hero-intro-more{margin-top:0}
 .footer-brand>.footer-signature{margin-top:24px;font-size:clamp(22px,2.2vw,30px);font-weight:700;letter-spacing:-.04em;line-height:1.15;background:var(--brand-gradient);background-clip:text;-webkit-background-clip:text;color:transparent;width:fit-content}
+
+/* Ticketing */
+.preview-banner{border:1px solid #f6c453;background:#2b2410;color:#ffe3a3;border-radius:8px;padding:12px 16px;font-size:13px;line-height:1.5;margin-bottom:24px}
+.ticket-form h4.ticket-section-title{font-size:15px;margin:26px 0 12px}
+.ticket-tiers{border:0;padding:0;margin:0 0 18px;display:grid;gap:10px}
+.ticket-tiers legend{font-weight:700;margin-bottom:10px}
+.ticket-tier{display:grid!important;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:9px;padding:14px 16px;cursor:pointer;font-weight:400!important}
+.ticket-tier.selected{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.ticket-tier input{margin:0}
+.ticket-tier-name{font-weight:700}
+.ticket-tier-description,.ticket-tier-remaining{grid-column:2/4;font-size:13px;opacity:.8}
+.ticket-tier-remaining{color:#ad253b;opacity:1}
+.ticket-attendee{border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin:12px 0}
+.ticket-attendee legend{padding:0 6px;font-size:13px;font-weight:700}
+.ticket-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+.ticket-total strong{font-size:24px}
+.ticket-success,.ticket-view{max-width:760px}
+.ticket-success p,.ticket-view p{line-height:1.6}
+.ticket-success .button{margin-top:20px}
+.ticket-card{display:flex;flex-direction:column;align-items:center;background:#fff;color:#21231e;border-radius:14px;padding:28px;margin:28px 0;max-width:360px}
+.ticket-card img{width:260px;height:260px}
+.ticket-card p{margin:6px 0 0;text-align:center}
+.ticket-card-name{font-size:20px;font-weight:700;margin-top:14px!important}
+.ticket-card-status{color:#1a7f37;font-weight:700}
+.tier-form{margin:0 0 28px}
+.tier-form .admin-actions{display:flex;gap:12px;margin-top:16px}
+.checkin-result{display:flex;flex-direction:column;gap:6px;border-radius:12px;padding:26px;margin-bottom:24px;font-size:18px}
+.checkin-result strong{font-size:30px}
+.checkin-ok{background:#12391f;border:2px solid #3ccf6b}
+.checkin-warn{background:#3d2e0b;border:2px solid #f6c453}
+.checkin-bad{background:#3f1414;border:2px solid #ff5c5c}
+.checkin-camera{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:28px}
+.checkin-camera video{width:100%;max-width:480px;border-radius:12px;background:#000}
+
+/* Cookie consent */
+.cookie-consent{position:fixed;z-index:100;left:16px;right:16px;bottom:16px;max-width:560px;margin-left:auto;background:#15121d;color:var(--paper);border:1px solid #393040;border-radius:12px;padding:22px 24px;box-shadow:0 12px 40px rgba(0,0,0,.45);font-size:14px;line-height:1.55}
+.cookie-consent h2{font-size:18px;margin:0 0 8px;outline:none}
+.cookie-consent p{margin:0 0 16px}
+.cookie-consent a{text-decoration:underline}
+.cookie-categories{display:grid;gap:12px;margin-bottom:16px}
+.cookie-categories label{display:flex;gap:10px;align-items:flex-start}
+.cookie-categories input{margin-top:4px}
+.cookie-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cookie-actions .button{flex:1 1 140px;justify-content:center;padding:13px 16px}.cookie-actions .button:not(.dark){border:1px solid #6b6480}
+.cookie-manage{text-decoration:underline;padding:8px 4px}
+.footer-link-button{text-align:left;padding:0;font-size:12px;line-height:1.5;color:#d2cddc}
+.footer-link-button:hover{text-decoration:underline}
+.ticket-cta{margin-top:32px}.cookie-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0 20px}.cookie-table th,.cookie-table td{text-align:left;vertical-align:top;border-bottom:1px solid #30333d;padding:10px 8px}

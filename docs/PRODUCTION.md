@@ -96,3 +96,75 @@ Apply `supabase/registration-fields.sql` in the Supabase SQL editor after `schem
 Apply `supabase/optional-speaker-topic.sql` next so speaker enquiries can be saved without a talk topic. An idea description is still required. Sponsorship objectives and speaker contribution type use the existing submission details column.
 
 For attendance, sponsor and speaker notifications, set `RESEND_API_KEY` and `ENQUIRY_NOTIFICATION_FROM` (a Resend-verified sender) in Vercel's Production environment, then redeploy. Set `ENQUIRY_NOTIFICATION_TO=michaela@buildeurope.io`; this is also the default recipient when the setting is omitted. Each email contains the submitted contact details and category-specific answers, plus a dashboard link and reference. Replying addresses the person who submitted the form. Email is sent after the submission is saved. Delivery failures are logged without causing the form to ask the submitter to submit again; enquiries remain accessible in the admin dashboard. Failed sends are not automatically retried. These notifications do not send email to the submitter. See the [Resend Send Email API](https://resend.com/docs/api-reference/emails/send-email).
+
+## 6. Ticket sales
+
+Ticket sales stay **hidden from customers** until you switch them on. While hidden, `/tickets`, `/tickets/success` and `POST /api/checkout` return 404 to the public. No "Buy tickets" link is shown, and `/tickets` is left out of the sitemap. Signed-in organisers can open `/tickets` to preview and test-buy, and preview checkout is refused while a live Stripe key is configured.
+
+### Set up (safe to do before launch)
+
+1. In the Supabase SQL editor apply `supabase/tickets.sql` (after `schema.sql`, `production.sql`, `registration-fields.sql` and `optional-speaker-topic.sql`). It is safe to re-run and does not change existing enquiries.
+2. Stripe (start in **test mode**):
+   - Create the account under Pioneers of Tomorrow Ltd and enable cards, iDEAL, Apple Pay/Google Pay and Bancontact in Payment methods.
+   - Add a webhook endpoint `https://<your-domain>/api/stripe/webhook` with the events `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired` and `charge.refunded`.
+   - Decide VAT treatment with your accountant. Prices entered in the admin are the total the customer pays; enable Stripe Tax if you need it.
+3. Set these environment variables in Vercel and redeploy:
+
+```dotenv
+STRIPE_SECRET_KEY=sk_test_...            # server-only; a restricted key (rk_...) also works
+STRIPE_WEBHOOK_SECRET=whsec_...
+TICKET_EMAIL_FROM="BUILD Europe <tickets@buildeurope.io>"   # Resend-verified sender; defaults to ENQUIRY_NOTIFICATION_FROM
+TICKET_SALES_ENABLED=false
+EVENT_END_DATE=2027-10-15                # set once the date is confirmed; starts the retention countdown
+TICKET_RETENTION_MONTHS=12
+CRON_SECRET=<random 32+ characters>      # Vercel Cron sends this to /api/cron/retention
+NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXX  # optional; enables the cookie banner and Google Analytics
+```
+
+4. In `/admin/tickets`, create your tiers (for example Early Bird, Standard and VIP). Each tier has a price, capacity, max per order, optional sale window and an Active switch.
+5. Test end to end while signed in:
+   - Buy on `/tickets` with card `4242 4242 4242 4242`.
+   - Confirm each attendee receives a QR email and `/admin/tickets` shows the tickets.
+   - Scan a ticket at `/admin/check-in`; a second scan shows "Already checked in".
+   - Refund in Stripe and confirm the tickets become void.
+
+Locally, run `stripe listen --forward-to 127.0.0.1:3000/api/stripe/webhook` and use the `whsec_` value it prints.
+
+### Go live
+
+1. Replace the Stripe test keys and webhook secret with **live** ones (create the live webhook endpoint too).
+2. Finish the legal review below.
+3. Set `TICKET_SALES_ENABLED=true` and redeploy.
+4. Run `npm run check:production`. With sales enabled it refuses test keys or missing email settings.
+
+To pause sales, set `TICKET_SALES_ENABLED=false` and redeploy, or mark tiers inactive.
+
+### How it works
+
+- Capacity is reserved atomically when checkout starts and released when Stripe's 30-minute session expires, so tiers cannot oversell.
+- Orders are only marked paid by the signed Stripe webhook. If a ticket email fails, the webhook returns an error so Stripe retries.
+- QR codes contain a random 256-bit token; only its SHA-256 hash is stored. "Resend" in the admin issues a new code and invalidates the old one.
+- Card details never reach this site (Stripe-hosted Checkout, PCI SAQ A).
+
+## 7. Privacy, cookies and security
+
+- **Cookie banner / Google Analytics**:
+  - With `NEXT_PUBLIC_GA_MEASUREMENT_ID` set, GA4 loads only after the visitor clicks Accept. Reject is equally prominent, and Global Privacy Control counts as a refusal.
+  - "Cookie settings" in the footer lets visitors change or withdraw consent, which deletes the `_ga` cookies.
+  - In Google Analytics admin:
+    - Set data retention to **2 months**.
+    - Turn **off** Google Signals and ads personalisation.
+    - Accept the Data Processing Terms.
+  - If you add any other cookie or tracker, update `app/cookies/page.tsx` and bump `CONSENT_VERSION` in `lib/consent.mjs`.
+- **Retention**: the daily cron at `/api/cron/retention` deletes abandoned checkouts after 30 days. Once `EVENT_END_DATE` + `TICKET_RETENTION_MONTHS` has passed, it anonymises buyer and attendee names and emails; order amounts and Stripe references are kept for accounting (7 years).
+- **Data-subject requests**: in `/admin/tickets` → Privacy requests, export or erase everything held for one email address (enquiries and tickets). Verify the requester's identity first. Actions are recorded in `admin_audit_log`.
+- **Processors**: sign or accept the DPAs for Supabase, Vercel, Resend, Stripe (an independent controller for payment data) and Google Analytics. Choose EU regions where available: Supabase project region and the Resend EU sending region.
+- **Security headers**:
+  - A per-request nonce CSP (`proxy.ts`), HSTS, `X-Frame-Options: DENY`, `nosniff` and a strict Permissions-Policy. The camera is allowed only on `/admin/check-in`.
+  - `no-store`/`noindex` on admin, API, ticket and booking-confirmation pages; ticket pages send no Referer.
+  - Enable MFA for organiser accounts in Supabase.
+- **Before selling tickets, have a qualified adviser confirm**:
+  - organiser address and controller details;
+  - retention periods;
+  - refund/transfer terms and VAT;
+  - the privacy, cookie and ticket-terms wording (they are marked as draft).

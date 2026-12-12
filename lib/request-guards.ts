@@ -2,7 +2,7 @@ import 'server-only';
 import { createHash } from 'node:crypto';
 import { serviceClient } from './supabase/server';
 const localLimits = new Map<string,{count:number;until:number}>();
-export async function consumeLimit(request:Request,scope:'login'|'submission',limit:number,windowSeconds:number) {
+export async function consumeLimit(request:Request,scope:'login'|'submission'|'checkout'|'check-in'|'admin-action',limit:number,windowSeconds:number) {
   // Only trust this header behind a hosting proxy that replaces client-supplied forwarding headers.
   const ip=(request.headers.get('x-forwarded-for')||'unknown').split(',')[0].trim();
   const key=createHash('sha256').update(`${scope}:${ip}`).digest('hex');
